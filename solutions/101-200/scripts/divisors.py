@@ -27,20 +27,40 @@ def order(m, n): # returns Ord_m(n)
     while n**l%m!=1:
         l+=1
     return l
+        
+def _distPrimeFact(n, primes, facts=None):
+    if facts is None:
+        facts = {}
+    for p in primes:
 
-def distPrimeFact(n, primes, facts = {}):
-    if isPrime(n, primes):
-        oldPow = facts.get(n, 0)
-        facts[n] = oldPow+1
-        return facts
-    for i in range(len(primes)):
-        p = primes[i]
         if n == p:
             oldPow = facts.get(p, 0)
             facts[p] = oldPow+1
             return facts
-        if n%p==0:
+        while n%p==0:
             oldPow = facts.get(p, 0)
             facts[p] = oldPow+1
-            return distPrimeFact(n//p, primes, facts)
+            n = n//p
+    return facts
+
+def distPrimeFact(n, primes, database):
+    if database=={}:
+        return _distPrimeFact(n, primes, {})
+    try:
+        _ = database[n]
+        return database
+    except KeyError:
+        pass
+    sqrtN = sqrt(n)
+    for p in primes:
+        if p>sqrtN:
+            database[n] = {n:1}
+            break
+        elif n%p==0:
+            oldEntry = database[n//p].copy()
+            oldEntry[p] = oldEntry.get(p, 0)+1
+            database[n] = oldEntry
+            
+            break
         
+    return database

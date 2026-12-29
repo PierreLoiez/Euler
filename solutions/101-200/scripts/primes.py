@@ -49,4 +49,3 @@ def isPrime(n, primes=None):
             return True
         if n%p == 0:
             return False
-    
