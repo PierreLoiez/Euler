@@ -7,7 +7,7 @@ def Euler5():
         n = 1
         while p**(n+1)<20:
             n+=1
-        result = result * p**n
+        result *= p**n
     return result  
 
 start = time.time()
